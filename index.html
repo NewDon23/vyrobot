@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en" data-scrapbook-adoptedstylesheets="0" data-scrapbook-source="https://vyrobot.io/#dashboard"
+  data-scrapbook-create="20260818013924683" data-scrapbook-title="VyRobot - Trading Predictions Markets"
+  data-scrapbook-adoptedstylesheet-0="@font-face { font-family: Inter; src: url(&quot;mFnh8Uk1w5dkD2rCVws7UQmNBhP9ZUjbj-ixXAcuS6xkLsmbMRgeJOvHh4CLDOASP6UZkFPgwYoGof_54pebFn9cS4Ul5k5BO4bo9cibzDha8ful7LuKB4ck.woff2&quot;) format(&quot;woff2&quot;); font-style: normal; font-weight: 400; unicode-range: U+460-52F, U+1C80-1C88, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+
+@font-face { font-family: Inter; src: url(&quot;espdt15EPgO1sEElJ0ahPeYPJaX4paGAH3NRqtq2cpoimbDFBd1TFxdwBSWGnIX_eEtW52HQvTvBO-KF4D0DdpYNL_lvCkcrOi_WfB6Hdbs6CwulQzX4ws1I.woff2&quot;) format(&quot;woff2&quot;); font-style: normal; font-weight: 400; unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116; }
+
+@font-face { font-family: Inter; src: url(&quot;rxJyPxoU0noqt2Do4a0pbhZNu02fUb6WweKQdH7ESw8qWXNg7fiMserfT3mUBNWybS8oXQHHFtbmP-4NVCHri_ruy1G6VbCepUxZzrzEtVNb-Kb2WMRoOzMo.woff2&quot;) format(&quot;woff2&quot;); font-style: normal; font-weight: 400; unicode-range: U+1F00-1FFF; }
+
+@font-face { font-family: Inter; src: url(&quot;L5tCDq23kSLMDL1kaUhhw6TNFxrQ_B4Q6nFwxlVgYjBNFrhmR0BNIDtVU5ykTildZbVY2c8VlicYLRXng6F09_DODPpM-SbKawhj0wMzF74KOFz9dRXeaPvm.woff2&quot;) format(&quot;woff2&quot;); font-style: normal; font-weight: 400; unicode-range: U+370-377, U+37A-37F, U+384-38A, U+38C, U+38E-3A1, U+3A3-3FF; }
+
+@font-face { font-family: Inter; src: url(&quot;CV4wGQRSXRV7ux67vG3SHoAlPfRhIE8kg06vF7JURtgpC9Gc7xy5Y3RT-9UC5qAmAY4LbPlJTy8ZtXWk9q7aXiUGhPH1AdGSL6NN9HptnHqaf5_Thj0MnKQ2.woff2&quot;) format(&quot;woff2&quot;); font-style: normal; font-weight: 400; unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
+
+@font-face { font-family: Inter; src: url(&quot;iIw-iZryl5PLlQi5jPOoLLOohv9VdzTxbO7RK2elKoG3KHys273krICZAbmHGKaz7_lkxN_I4r5p_ZyZMjKIn0VONT4Yl0QuWlT00f0YyLI_kLsPdz7lq7Rb.woff2&quot;) format(&quot;woff2&quot;); font-style: normal; font-weight: 400; unicode-range: U+100-2AF, U+304, U+308, U+329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+@font-face { font-family: Inter; src: url(&quot;CZAkdU3eGiMSkLNRcdKKf3CHV7gYvEuxPdqma7JTqYlMACl_lnbTdD_mBa1csljpdI0rODrwbpan6nC_WRsv2XU4EIuPjT5FO3H2fbRMkrkHcj4JYbrjbEr2.woff2&quot;) format(&quot;woff2&quot;); font-style: normal; font-weight: 400; unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+@font-face { font-family: Inter; src: url(&quot;Lo6Iv5t_2Sq_VjCu_Zr0L-9H_aqN2RYqXDnSvlPxeLhHo4ixTThD2H1puGMsGfARY5Mof2dUY12h1p6g8lFbXPnv78aU1Pp1e30cM02nmB0OlNvSgPqHofHs.woff2&quot;) format(&quot;woff2&quot;); font-style: normal; font-weight: 500; unicode-range: U+460-52F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+
+@font-face { font-family: Inter; src: url(&quot;Lni03IbaIn5D97W-RrAUDgKq4QnS_kGLlsIZ5bUqL04_uu3R5XM2WM4MVboo5IXwKj2B9iqQ6f-2ZYsLdQaBUhFT4V9wiJpUYunX1rcaxwbHBzSwECqb2uia.woff2&quot;) format(&quot;woff2&quot;); font-style: normal; font-weight: 500; unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116; }
+
+@font-face { font-family: Inter; src: url(&quot;UPkTkhO1nwKvtxf7wCFY5rKUYvTu-hJS9fgPw1Jq_JkPn55Qipu1OBuUzJVvKa2gzar4pMtwXpBhL-zkX71B3WyWfrzXBvK8RyV4BvEs_xzkjUSU8MZ9I9ZQ.woff2&quot;) format(&quot;woff2&quot;); font-style: normal; font-weight: 500; unicode-range: U+1F00-1FFF; }
+
+@font-face { font-family: Inter; src: url(&quot;zQyKummc0mL1aLxQKWk_VCTcJzPp0ZPSOfMh4LXsVFvxfr7tVQpYG40-eu_CWftQw8KWnrbfHzOoAfGne9BS-sNfGo7at3TQL3iIQcp6-KI_MJsMuGU2cFO7.woff2&quot;) format(&quot;woff2&quot;); font-style: normal; font-weight: 500; unicode-range: U+370-377, U+37A-37F, U+384-38A, U+38C, U+38E-3A1, U+3A3-3FF; }
+
+@font-face { font-family: Inter; src: url(&quot;_p8CM8uu2OcUvcKh7Og7ESxbHMSl_sGHFcEvjpayyIzZH4pmxZkneT0DQphHeeKSL6D6oBjyL6SlaIq2EWBe9wxOlkG5CegFqSdH3eZixz0RLiqNBkkyOBBd.woff2&quot;) format(&quot;woff2&quot;); font-style: normal; font-weight: 500; unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
+
+@font-face { font-family: Inter; src: url(&quot;kDuZJGQUhcBuA2S7QTnOQG9ugZ2nxcrQYiCl8JuV92ucUGk2BgOagFpcv-AmnwMEuR1aBZ2Pb5i4bQ0pfLse2XteBNZt19k8_uKYesYN_SHEXwr-5jD5CmQI.woff2&quot;) format(&quot;woff2&quot;); font-style: normal; font-weight: 500; unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+@font-face { font-family: Inter; src: url(&quot;2zF6TPPQvCodauGn-7ioEIjdfSV8nyZotI5ZEnSbVwrrSA7N7pVycLkPpTV-tYaKLUWzDd_bnYnluOCUy0oMXMKXQRDMMCVV9XzpkaUo_VucKGQon7T7TPEm.woff2&quot;) format(&quot;woff2&quot;); font-style: normal; font-weight: 500; unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+@font-face { font-family: Inter; src: url(&quot;6UyJx7EcAG_A8Xm4ifkjvQkO4KZdZgW1DCaJV8W3RLGn-tcDc_zjCGwE7fNY7eqDs7r-ZY4KN4dXlI4GpXI2uH36B8N2Zx75eQ-EbM6Ks72Ie7vlPCcz8UFJ.woff2&quot;) format(&quot;woff2&quot;); font-style: normal; font-weight: 600; unicode-range: U+460-52F, U+1C80-1C88, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+
+@font-face { font-family: Inter; src: url(&quot;NoBYvywwc1RgYv_ZnDJclQ4bifY4VNvCXNoo-GE9qvRizflfQ7WH2Qz8bofPvVaGtVNn3JOVaJPM2-FM89DZk1L7773D3DG8o2H-0ZximtIP5DXDfz4TaRLo.woff2&quot;) format(&quot;woff2&quot;); font-style: normal; font-weight: 600; unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116; }
+
+@font-face { font-family: Inter; src: url(&quot;pcpIbLoZE8GEOJgW7tCJQv4zSgsBDx0CunTXfYM53W09EgMMWuCPvKXlj4Ak8REFVJ147tuMWelD-nW5j9W-cCV_RUwvpyx9jfsJgvX4HTEcdnu5bp3czMeM.woff2&quot;) format(&quot;woff2&quot;); font-style: normal; font-weight: 600; unicode-range: U+1F00-1FFF; }
+
+@font-face { font-family: Inter; src: url(&quot;O5zgJ7-Dnsc1uL2HbAgPu2A5KjPT-bgAX3rAc2TxUaUFGrBF3lK02AXQNwkrnhr2jDgigf-f4wzsTcJNcCoWvHjHniYxP4_Ya_r--Pi2KH5bPI8CQsv5Xd0F.woff2&quot;) format(&quot;woff2&quot;); font-style: normal; font-weight: 600; unicode-range: U+370-377, U+37A-37F, U+384-38A, U+38C, U+38E-3A1, U+3A3-3FF; }
+
+@font-face { font-family: Inter; src: url(&quot;hrjYphF6mi4RWaB17wffHd8x6l2GyVRwkYEpyzsleMsDbbdHz2fnxKv2zBbWrZmewziNppNQUIAg4FsVmzLWjN-1WAe3EsBqjtjD3N-9oGc_xWW5Fzx6R4Uq.woff2&quot;) format(&quot;woff2&quot;); font-style: normal; font-weight: 600; unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
+
+@font-face { font-family: Inter; src: url(&quot;K31zyZasnGzCSyiWfFTNzRbQ8o6xw7WRjlnIro-q6lqIkxkJDK7Gg2B8nhD5S1nHbeGItV8GcVLClbw9DeCwewJzKfK_G3mlqqVxYBn5UEAwj897fnNHObzP.woff2&quot;) format(&quot;woff2&quot;); font-style: normal; font-weight: 600; unicode-range: U+100-2AF, U+304, U+308, U+329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+@font-face { font-family: Inter; src: url(&quot;wIdwLsnkzFYG9JGLx0JVM4O0Tv-ZLRhKMk2W9hl-g9Cbqmt2bbiKzTswvf43S0j0Cg91arfR1hmQ1arygaEM2_HBHqR5YvDcjdHny8P9Ks4hED2aypaQq8RP.woff2&quot;) format(&quot;woff2&quot;); font-style: normal; font-weight: 600; unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }">
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="ultrawin-logo-1782017132845.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VyRobot - Trading Predictions Markets</title>
+  <meta name="description" content="Trading predictions markets easier!">
+  <meta property="og:title" content="VyRobot">
+  <meta property="og:description" content="Trading predictions markets easier!">
+  <meta property="og:image"
+    content="https://pzzaegqdcvgzbhovmkfg.supabase.co/storage/v1/object/public/logos/ultrawin-logo-1782017132845.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="VyRobot">
+  <meta name="twitter:description" content="Trading predictions markets easier!">
+  <meta name="twitter:image"
+    content="https://pzzaegqdcvgzbhovmkfg.supabase.co/storage/v1/object/public/logos/ultrawin-logo-1782017132845.png">
+
+  <link rel="stylesheet" href="index-DKrWYsAS.css">
+  <script
+    data-scrapbook-elem="custom-elements-loader">(function (names) { if (!customElements) { return; } for (const name of names) { customElements.define(name, class CustomElement extends HTMLElement { }); } })(["tik-dhoahazqdalc"])</script>
+</head>
+
+<body>
+  <div id="root">
+    <div class="min-h-screen bg-white flex relative">
+      <div class="fixed inset-0 gradient-mesh pointer-events-none"></div>
+      <div class="fixed inset-0 led-dots pointer-events-none opacity-50"></div>
+      <div class="bubble w-96 h-96 -top-48 right-1/4 opacity-60 animate-float-slow fixed"></div>
+      <div class="bubble w-64 h-64 bottom-20 -left-20 opacity-40 animate-float fixed"></div>
+      <div class="bubble w-48 h-48 top-1/2 right-10 opacity-30 animate-float-slow fixed" style="animation-delay: 3s;">
+      </div>
+      <aside
+        class="fixed lg:sticky top-0 left-0 h-screen w-72 flex flex-col z-50 transition-transform duration-300 -translate-x-full lg:translate-x-0"
+        style="background: linear-gradient(rgb(30, 58, 138) 0%, rgb(29, 78, 216) 40%, rgb(37, 99, 235) 100%); box-shadow: rgba(37, 99, 235, 0.15) 4px 0px 24px;">
+        <div class="px-4 py-3 border-b border-white/10 flex items-center justify-between lg:justify-center">
+          <div class="hidden lg:block flex-1"><img src="ultrawin-logo-1782017132845.png" alt="Vyrobot"
+              class="h-24 w-auto object-contain"></div><button class="lg:hidden text-white/70"><svg
+              xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="lucide lucide-x w-5 h-5">
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg></button>
+        </div>
+        <nav class="p-3 space-y-1"><a href="wallet.html"><button
+            class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all bg-white/20 text-white shadow-lg shadow-blue-900/20"><svg
+              xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="lucide lucide-layout-dashboard flex-shrink-0" style="width: 18px; height: 18px;">
+              <rect width="7" height="9" x="3" y="3" rx="1"></rect>
+              <rect width="7" height="5" x="14" y="3" rx="1"></rect>
+              <rect width="7" height="9" x="14" y="12" rx="1"></rect>
+              <rect width="7" height="5" x="3" y="16" rx="1"></rect>
+            </svg>Dashboard<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="lucide lucide-chevron-right w-4 h-4 ml-auto opacity-70">
+              <path d="m9 18 6-6-6-6"></path>
+            </svg></button><button
+            class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-blue-100/80 hover:text-white hover:bg-white/10"><svg
+              xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="lucide lucide-package flex-shrink-0" style="width: 18px; height: 18px;">
+              <path d="m7.5 4.27 9 5.15"></path>
+              <path
+                d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z">
+              </path>
+              <path d="m3.3 7 8.7 5 8.7-5"></path>
+              <path d="M12 22V12"></path>
+            </svg>Packages</button><button
+            class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-blue-100/80 hover:text-white hover:bg-white/10"><svg
+              xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="lucide lucide-activity flex-shrink-0" style="width: 18px; height: 18px;">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+            </svg>Bot Activity</button><button
+            class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-blue-100/80 hover:text-white hover:bg-white/10"><svg
+              xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="lucide lucide-wallet flex-shrink-0" style="width: 18px; height: 18px;">
+              <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path>
+              <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path>
+              <path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path>
+            </svg>Wallet</button><button
+            class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-blue-100/80 hover:text-white hover:bg-white/10"><svg
+              xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="lucide lucide-settings flex-shrink-0" style="width: 18px; height: 18px;">
+              <path
+                d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z">
+              </path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>Settings</button></nav>
+        <div class="px-3 pb-2"><button
+            class="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 transition-colors"><svg
+              xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="lucide lucide-log-out w-4 h-4 text-white rotate-180">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" x2="9" y1="12" y2="12"></line>
+            </svg><span class="text-sm font-medium text-white">Sign In</span></button></div>
+        <div class="flex-1"></div>
+        <div class="px-3 pb-1">
+          <div class="flex items-center gap-1.5 p-1 bg-white/10 rounded-lg"><button
+              class="flex-1 text-xs py-1.5 rounded-md font-medium transition-all bg-white/20 text-white">EN</button><button
+              class="flex-1 text-xs py-1.5 rounded-md font-medium transition-all text-blue-200/60 hover:text-white">FR</button>
+          </div>
+        </div>
+        <div class="p-3"><button
+            class="w-full py-2.5 text-sm font-semibold flex items-center justify-center gap-2 rounded-xl bg-white text-blue-700 hover:bg-blue-50 shadow-lg shadow-blue-900/20 transition-all hover:shadow-xl"><svg
+              xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="lucide lucide-zap w-4 h-4">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg> Start Now</button></div>
+      </aside>
+      <div class="flex-1 flex flex-col min-w-0 relative z-10">
+        <header
+          class="lg:hidden sticky top-0 z-30 flex items-center justify-between px-4 h-14 bg-white/90 backdrop-blur-xl border-b border-slate-100">
+          <button class="text-slate-500"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" class="lucide lucide-menu w-6 h-6">
+              <line x1="4" x2="20" y1="12" y2="12"></line>
+              <line x1="4" x2="20" y1="6" y2="6"></line>
+              <line x1="4" x2="20" y1="18" y2="18"></line>
+            </svg></button>
+          <div class="flex items-center gap-2"><img src="ultrawin-logo-1782017132845.png" alt="Vyrobot"
+              class="h-28 object-contain"></div>
+          <div class="flex items-center gap-2">
+            <div class="flex items-center bg-slate-100 rounded-full p-0.5"><button
+                class="text-xs font-semibold px-2 py-1 rounded-full transition-all text-slate-500 hover:text-slate-700"></button><button
+                class="text-xs font-semibold px-2 py-1 rounded-full transition-all bg-blue-600 text-white shadow-sm">CONNECT WALLET</button>
+            </div><button class="text-slate-500"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" class="lucide lucide-bell w-5 h-5">
+                <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path>
+                <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path>
+              </svg></button>
+          </div>
+        </header>
+        <main class="flex-1 overflow-y-auto">
+          <div class="p-4 space-y-3 animate-fade-in">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex-shrink-0">
+                <h1 class="text-xl font-bold leading-tight">Dashboard</h1>
+                <p class="text-slate-500 text-xs truncate">Start earning up to 9.9% daily</p>
+              </div>
+              <div
+                class="flex items-center gap-1.5 px-2.5 py-1 rounded-full border max-w-[180px] transition-all duration-500 bg-emerald-50 border-emerald-100 opacity-100">
+                <span class="w-2 h-2 rounded-full animate-pulse bg-emerald-500 flex-shrink-0"></span><span
+                  class="text-[11px] font-medium text-emerald-700 truncate flex flex-col leading-tight"><span
+                    class="truncate">Solange N. deposited</span><span class="font-bold">$250</span></span></div>
+            </div>
+            <div class="rounded-xl border border-amber-300 overflow-hidden">
+              <div class="relative px-3 py-2.5">
+                <div class="absolute inset-0 overflow-hidden pointer-events-none"></div>
+                <div class="relative z-10 flex items-center gap-2.5"><img src="tiny.png" alt="FIFA World Cup"
+                    class="w-8 h-8 object-contain flex-shrink-0">
+                  <div class="flex-1 min-w-0">
+                    <p class="text-xs font-bold text-slate-800 leading-tight">Thank you for experiencing the World Cup
+                      with Vyrobot</p>
+                    <p class="text-[10px] text-amber-700 font-medium mt-0.5">Congratulations to Spain — FIFA World Cup
+                      2026 Champions!</p>
+                  </div>
+                  <div class="flex-shrink-0 text-right">
+                    <p class="text-base font-bold text-emerald-600 leading-tight">$12M+</p>
+                    <p class="text-[9px] text-slate-600 font-medium mt-0.5">Won trading on</p>
+                    <div class="flex items-center gap-1.5 mt-0.5 justify-end"><img src="polymarket-logo.png"
+                        alt="Polymarket" class="w-12 h-12 rounded object-contain"><img src="kalshi-logo.png"
+                        alt="Kalshi" class="w-12 h-12 rounded object-contain"></div>
+                  </div>
+                </div><button
+                  class="relative z-10 mt-1.5 flex items-center gap-1 text-[10px] font-medium text-blue-600 hover:text-blue-800 transition-colors mx-auto"><svg
+                    xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-chevron-down w-3 h-3">
+                    <path d="m6 9 6 6 6-6"></path>
+                  </svg>Check past games &amp; profits</button>
+              </div>
+            </div>
+            <div class="relative rounded-2xl p-3.5 overflow-hidden"
+              style="background: linear-gradient(135deg, rgb(30, 58, 138) 0%, rgb(29, 78, 216) 60%, rgb(37, 99, 235) 100%);">
+              <div class="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-white/5 blur-2xl"></div>
+              <div class="absolute -bottom-8 -left-8 w-32 h-32 rounded-full bg-blue-400/10 blur-xl"></div>
+              <div class="relative z-10">
+                <h2 class="text-white text-sm font-bold mb-1">Invest in Low-Risk Betting Platforms</h2>
+                <p class="text-blue-100 text-[11px] leading-snug mb-2">Our AI bot trades on Kalshi &amp; Polymarket,
+                  generating daily profits. Renew every 6 months.</p>
+                <div class="flex items-center gap-2 mb-2">
+                  <div class="flex items-center gap-2 px-2 py-1 rounded-lg bg-white/10 border border-white/15"><img
+                      src="polymarket-logo.png" alt="Polymarket" class="w-12 h-12 rounded object-cover"><span
+                      class="text-[11px] text-white font-semibold">Polymarket</span></div>
+                  <div class="flex items-center gap-2 px-2 py-1 rounded-lg bg-white/10 border border-white/15"><img
+                      src="kalshi-logo.png" alt="Kalshi" class="w-12 h-12 rounded object-cover"><span
+                      class="text-[11px] text-white font-semibold">Kalshi</span></div>
+                </div>
+                <div class="bg-white/10 rounded-lg px-2.5 py-1.5 mb-2 border border-white/10">
+                  <p class="text-[11px] text-white font-semibold">Example: $100 = ~$1,000 in 6 months</p>
+                  <p class="text-[9px] text-blue-200">5%/day = $5/day x 180 days + capital. Renew after 6 months.</p>
+                </div>
+                <div class="flex items-center gap-2 text-[10px] text-blue-200 mb-2"><span
+                    class="flex items-center gap-0.5"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                      viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round" class="lucide lucide-check-circle w-3 h-3 text-emerald-400">
+                      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                      <path d="m9 11 3 3L22 4"></path>
+                    </svg> Daily Profits</span><span class="flex items-center gap-0.5"><svg
+                      xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                      class="lucide lucide-check-circle w-3 h-3 text-emerald-400">
+                      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                      <path d="m9 11 3 3L22 4"></path>
+                    </svg> Low Risk</span><span class="flex items-center gap-0.5"><svg
+                      xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                      class="lucide lucide-check-circle w-3 h-3 text-emerald-400">
+                      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                      <path d="m9 11 3 3L22 4"></path>
+                    </svg> 24/7</span></div>
+                <div class="flex items-center gap-2"><button
+                    class="flex-1 py-1.5 rounded-lg bg-white text-blue-700 font-bold text-xs hover:bg-blue-50 transition-colors">Start
+                    Now</button><a href="wallet.html" target="_blank" rel="noopener noreferrer"
+                    class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-400/30 hover:bg-emerald-500/30 transition-colors"><svg
+                      xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                      class="lucide lucide-message-circle w-3.5 h-3.5 text-emerald-300">
+                      <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path>
+                    </svg><span class="text-[10px] text-white font-medium leading-tight">Claim Airdrop</span></a>
+                </div>
+              </div>
+              <a>
+            </div>
+            <div class="overflow-hidden rounded-xl">
+              <div class="relative overflow-hidden py-1">
+                <div class="flex gap-2.5 animate-slide-reviews">
+                  <div class="flex-shrink-0 w-52 px-2.5 py-1.5 rounded-lg bg-white border border-slate-100 shadow-sm">
+                    <div class="flex items-center gap-1.5 mb-0.5">
+                      <div
+                        class="w-5 h-5 rounded-full bg-blue-100 flex items-center justify-center text-[9px] font-bold text-blue-600">
+                        MB</div><span class="text-[10px] font-semibold text-slate-700">Michael B.</span><span
+                        class="text-[9px] text-slate-400 ml-auto">2m ago</span>
+                    </div>
+                    <p class="text-[10px] text-slate-600 leading-snug">Best passive income I ever found. Daily payouts!
+                    </p>
+                  </div>
+                  <div class="flex-shrink-0 w-52 px-2.5 py-1.5 rounded-lg bg-white border border-slate-100 shadow-sm">
+                    <div class="flex items-center gap-1.5 mb-0.5">
+                      <div
+                        class="w-5 h-5 rounded-full bg-blue-100 flex items-center justify-center text-[9px] font-bold text-blue-600">
+                        JR</div><span class="text-[10px] font-semibold text-slate-700">Jasmine R.</span><span
+                        class="text-[9px] text-slate-400 ml-auto">6m ago</span>
+                    </div>
+                    <p class="text-[10px] text-slate-600 leading-snug">Told my friends and they all joined. We all earn!
+                    </p>
+                  </div>
+                  <div class="flex-shrink-0 w-52 px-2.5 py-1.5 rounded-lg bg-white border border-slate-100 shadow-sm">
+                    <div class="flex items-center gap-1.5 mb-0.5">
+                      <div
+                        class="w-5 h-5 rounded-full bg-blue-100 flex items-center justify-center text-[9px] font-bold text-blue-600">
+                        NJ</div><span class="text-[10px] font-semibold text-slate-700">Nathan J.</span><span
+                        class="text-[9px] text-slate-400 ml-auto">6m ago</span>
+                    </div>
+                    <p class="text-[10px] text-slate-600 leading-snug">My wife thought it was a scam. Now she invested
+                      too.</p>
+                  </div>
+                  <div class="flex-shrink-0 w-52 px-2.5 py-1.5 rounded-lg bg-white border border-slate-100 shadow-sm">
+                    <div class="flex items-center gap-1.5 mb-0.5">
+                      <div
+                        class="w-5 h-5 rounded-full bg-blue-100 flex items-center justify-center text-[9px] font-bold text-blue-600">
+                        EJ</div><span class="text-[10px] font-semibold text-slate-700">Emily J.</span><span
+                        class="text-[9px] text-slate-400 ml-auto">10m ago</span>
+                    </div>
+                    <p class="text-[10px] text-slate-600 leading-snug">Reinvested my earnings. Compound growth is real.
+                    </p>
+                  </div>
+                  <div class="flex-shrink-0 w-52 px-2.5 py-1.5 rounded-lg bg-white border border-slate-100 shadow-sm">
+                    <div class="flex items-center gap-1.5 mb-0.5">
+                      <div
+                        class="w-5 h-5 rounded-full bg-blue-100 flex items-center justify-center text-[9px] font-bold text-blue-600">
+                        BC</div><span class="text-[10px] font-semibold text-slate-700">Brandon C.</span><span
+                        class="text-[9px] text-slate-400 ml-auto">14m ago</span>
+                    </div>
+                    <p class="text-[10px] text-slate-600 leading-snug">Upgraded my plan and now I earn even more.</p>
+                  </div>
+                  <div class="flex-shrink-0 w-52 px-2.5 py-1.5 rounded-lg bg-white border border-slate-100 shadow-sm">
+                    <div class="flex items-center gap-1.5 mb-0.5">
+                      <div
+                        class="w-5 h-5 rounded-full bg-blue-100 flex items-center justify-center text-[9px] font-bold text-blue-600">
+                        CD</div><span class="text-[10px] font-semibold text-slate-700">Chloe D.</span><span
+                        class="text-[9px] text-slate-400 ml-auto">18m ago</span>
+                    </div>
+                    <p class="text-[10px] text-slate-600 leading-snug">Just hit $5,000 in total earnings. Blessed.</p>
+                  </div>
+                  <div class="flex-shrink-0 w-52 px-2.5 py-1.5 rounded-lg bg-white border border-slate-100 shadow-sm">
+                    <div class="flex items-center gap-1.5 mb-0.5">
+                      <div
+                        class="w-5 h-5 rounded-full bg-blue-100 flex items-center justify-center text-[9px] font-bold text-blue-600">
+                        MT</div><span class="text-[10px] font-semibold text-slate-700">Marcus T.</span><span
+                        class="text-[9px] text-slate-400 ml-auto">18m ago</span>
+                    </div>
+                    <p class="text-[10px] text-slate-600 leading-snug">Day 45, withdrawn 3 times, zero issues.</p>
+                  </div>
+                  <div class="flex-shrink-0 w-52 px-2.5 py-1.5 rounded-lg bg-white border border-slate-100 shadow-sm">
+                    <div class="flex items-center gap-1.5 mb-0.5">
+                      <div
+                        class="w-5 h-5 rounded-full bg-blue-100 flex items-center justify-center text-[9px] font-bold text-blue-600">
+                        RD</div><span class="text-[10px] font-semibold text-slate-700">Rachel D.</span><span
+                        class="text-[9px] text-slate-400 ml-auto">22m ago</span>
+                    </div>
+                    <p class="text-[10px] text-slate-600 leading-snug">Doubled my initial stake in just 3 weeks.</p>
+                  </div>
+                  <div class="flex-shrink-0 w-52 px-2.5 py-1.5 rounded-lg bg-white border border-slate-100 shadow-sm">
+                    <div class="flex items-center gap-1.5 mb-0.5">
+                      <div
+                        class="w-5 h-5 rounded-full bg-blue-100 flex items-center justify-center text-[9px] font-bold text-blue-600">
+                        MB</div><span class="text-[10px] font-semibold text-slate-700">Michael B.</span><span
+                        class="text-[9px] text-slate-400 ml-auto">2m ago</span>
+                    </div>
+                    <p class="text-[10px] text-slate-600 leading-snug">Best passive income I ever found. Daily payouts!
+                    </p>
+                  </div>
+                  <div class="flex-shrink-0 w-52 px-2.5 py-1.5 rounded-lg bg-white border border-slate-100 shadow-sm">
+                    <div class="flex items-center gap-1.5 mb-0.5">
+                      <div
+                        class="w-5 h-5 rounded-full bg-blue-100 flex items-center justify-center text-[9px] font-bold text-blue-600">
+                        JR</div><span class="text-[10px] font-semibold text-slate-700">Jasmine R.</span><span
+                        class="text-[9px] text-slate-400 ml-auto">6m ago</span>
+                    </div>
+                    <p class="text-[10px] text-slate-600 leading-snug">Told my friends and they all joined. We all earn!
+                    </p>
+                  </div>
+                  <div class="flex-shrink-0 w-52 px-2.5 py-1.5 rounded-lg bg-white border border-slate-100 shadow-sm">
+                    <div class="flex items-center gap-1.5 mb-0.5">
+                      <div
+                        class="w-5 h-5 rounded-full bg-blue-100 flex items-center justify-center text-[9px] font-bold text-blue-600">
+                        NJ</div><span class="text-[10px] font-semibold text-slate-700">Nathan J.</span><span
+                        class="text-[9px] text-slate-400 ml-auto">6m ago</span>
+                    </div>
+                    <p class="text-[10px] text-slate-600 leading-snug">My wife thought it was a scam. Now she invested
+                      too.</p>
+                  </div>
+                  <div class="flex-shrink-0 w-52 px-2.5 py-1.5 rounded-lg bg-white border border-slate-100 shadow-sm">
+                    <div class="flex items-center gap-1.5 mb-0.5">
+                      <div
+                        class="w-5 h-5 rounded-full bg-blue-100 flex items-center justify-center text-[9px] font-bold text-blue-600">
+                        EJ</div><span class="text-[10px] font-semibold text-slate-700">Emily J.</span><span
+                        class="text-[9px] text-slate-400 ml-auto">10m ago</span>
+                    </div>
+                    <p class="text-[10px] text-slate-600 leading-snug">Reinvested my earnings. Compound growth is real.
+                    </p>
+                  </div>
+                  <div class="flex-shrink-0 w-52 px-2.5 py-1.5 rounded-lg bg-white border border-slate-100 shadow-sm">
+                    <div class="flex items-center gap-1.5 mb-0.5">
+                      <div
+                        class="w-5 h-5 rounded-full bg-blue-100 flex items-center justify-center text-[9px] font-bold text-blue-600">
+                        BC</div><span class="text-[10px] font-semibold text-slate-700">Brandon C.</span><span
+                        class="text-[9px] text-slate-400 ml-auto">14m ago</span>
+                    </div>
+                    <p class="text-[10px] text-slate-600 leading-snug">Upgraded my plan and now I earn even more.</p>
+                  </div>
+                  <div class="flex-shrink-0 w-52 px-2.5 py-1.5 rounded-lg bg-white border border-slate-100 shadow-sm">
+                    <div class="flex items-center gap-1.5 mb-0.5">
+                      <div
+                        class="w-5 h-5 rounded-full bg-blue-100 flex items-center justify-center text-[9px] font-bold text-blue-600">
+                        CD</div><span class="text-[10px] font-semibold text-slate-700">Chloe D.</span><span
+                        class="text-[9px] text-slate-400 ml-auto">18m ago</span>
+                    </div>
+                    <p class="text-[10px] text-slate-600 leading-snug">Just hit $5,000 in total earnings. Blessed.</p>
+                  </div>
+                  <div class="flex-shrink-0 w-52 px-2.5 py-1.5 rounded-lg bg-white border border-slate-100 shadow-sm">
+                    <div class="flex items-center gap-1.5 mb-0.5">
+                      <div
+                        class="w-5 h-5 rounded-full bg-blue-100 flex items-center justify-center text-[9px] font-bold text-blue-600">
+                        MT</div><span class="text-[10px] font-semibold text-slate-700">Marcus T.</span><span
+                        class="text-[9px] text-slate-400 ml-auto">18m ago</span>
+                    </div>
+                    <p class="text-[10px] text-slate-600 leading-snug">Day 45, withdrawn 3 times, zero issues.</p>
+                  </div>
+                  <div class="flex-shrink-0 w-52 px-2.5 py-1.5 rounded-lg bg-white border border-slate-100 shadow-sm">
+                    <div class="flex items-center gap-1.5 mb-0.5">
+                      <div
+                        class="w-5 h-5 rounded-full bg-blue-100 flex items-center justify-center text-[9px] font-bold text-blue-600">
+                        RD</div><span class="text-[10px] font-semibold text-slate-700">Rachel D.</span><span
+                        class="text-[9px] text-slate-400 ml-auto">22m ago</span>
+                    </div>
+                    <p class="text-[10px] text-slate-600 leading-snug">Doubled my initial stake in just 3 weeks.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card p-3">
+              <div class="flex items-center gap-1.5 mb-2"><button
+                  class="w-6 h-6 rounded-lg bg-slate-100 flex items-center justify-center hover:bg-slate-200 transition-colors flex-shrink-0"><svg
+                    xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-chevron-left w-3.5 h-3.5 text-slate-600">
+                    <path d="m15 18-6-6 6-6"></path>
+                  </svg></button>
+                <div class="flex gap-1.5 overflow-x-auto scrollbar-hide flex-1 items-center pt-3"><button
+                    class="relative flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-[11px] font-medium whitespace-nowrap transition-all flex-shrink-0 border-slate-200 text-slate-600 hover:border-blue-200 hover:text-blue-600"><span
+                      class="absolute -top-2 left-1/2 -translate-x-1/2 text-[8px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-gradient-to-r from-amber-400 to-orange-500 text-white shadow-sm shadow-orange-200 leading-none">Popular</span><img
+                      src="marketlogo_politics-logo-1784064982908.webp" alt=""
+                      class="w-4 h-4 object-contain">Politics</button><button
+                    class="relative flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-[11px] font-medium whitespace-nowrap transition-all flex-shrink-0 bg-blue-50 border-blue-200 text-blue-700 shadow-sm"><img
+                      src="marketlogo_finance-1783841321092.webp" alt=""
+                      class="w-4 h-4 object-contain">Finance</button><button
+                    class="relative flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-[11px] font-medium whitespace-nowrap transition-all flex-shrink-0 border-slate-200 text-slate-600 hover:border-blue-200 hover:text-blue-600"><img
+                      src="marketlogo_geopolitics-1783841330346.webp" alt=""
+                      class="w-4 h-4 object-contain">Geopolitics</button><button
+                    class="relative flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-[11px] font-medium whitespace-nowrap transition-all flex-shrink-0 border-slate-200 text-slate-600 hover:border-blue-200 hover:text-blue-600"><img
+                      src="marketlogo_crypto-1783841335550.webp" alt=""
+                      class="w-4 h-4 object-contain">Crypto</button><button
+                    class="relative flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-[11px] font-medium whitespace-nowrap transition-all flex-shrink-0 border-slate-200 text-slate-600 hover:border-blue-200 hover:text-blue-600"><img
+                      src="tiny-2.png" alt="" class="w-4 h-4 object-contain">Premier League</button><button
+                    class="relative flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-[11px] font-medium whitespace-nowrap transition-all flex-shrink-0 border-slate-200 text-slate-600 hover:border-blue-200 hover:text-blue-600"><img
+                      src="tiny-3.png" alt="" class="w-4 h-4 object-contain">La Liga</button><button
+                    class="relative flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-[11px] font-medium whitespace-nowrap transition-all flex-shrink-0 border-slate-200 text-slate-600 hover:border-blue-200 hover:text-blue-600"><img
+                      src="tiny-4.png" alt="" class="w-4 h-4 object-contain">Serie A</button><button
+                    class="relative flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-[11px] font-medium whitespace-nowrap transition-all flex-shrink-0 border-slate-200 text-slate-600 hover:border-blue-200 hover:text-blue-600"><img
+                      src="tiny-5.png" alt="" class="w-4 h-4 object-contain">Bundesliga</button><button
+                    class="relative flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-[11px] font-medium whitespace-nowrap transition-all flex-shrink-0 border-slate-200 text-slate-600 hover:border-blue-200 hover:text-blue-600"><img
+                      src="tiny-1.png" alt="" class="w-4 h-4 object-contain">NBA</button><button
+                    class="relative flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-[11px] font-medium whitespace-nowrap transition-all flex-shrink-0 border-slate-200 text-slate-600 hover:border-blue-200 hover:text-blue-600"><img
+                      src="tiny-6.png" alt="" class="w-4 h-4 object-contain">NFL</button><button
+                    class="relative flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-[11px] font-medium whitespace-nowrap transition-all flex-shrink-0 border-slate-200 text-slate-600 hover:border-blue-200 hover:text-blue-600"><img
+                      src="tiny-7.png" alt="" class="w-4 h-4 object-contain">NHL</button></div><button
+                  class="w-6 h-6 rounded-lg bg-slate-100 flex items-center justify-center hover:bg-slate-200 transition-colors flex-shrink-0"><svg
+                    xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-chevron-right w-3.5 h-3.5 text-slate-600">
+                    <path d="m9 18 6-6-6-6"></path>
+                  </svg></button>
+              </div>
+              <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center gap-2">
+                  <div class="w-7 h-7 rounded-lg bg-blue-500/10 flex items-center justify-center overflow-hidden"><img
+                      src="marketlogo_finance-1783841321092.webp" alt="" class="w-5 h-5 object-contain"></div>
+                  <div>
+                    <h3 class="font-semibold text-xs">Finance</h3>
+                    <p class="text-[10px] text-slate-500">Live prediction markets</p>
+                  </div>
+                </div><span class="text-[10px] text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded-md">Finance</span>
+              </div>
+              <div class="max-h-[420px] overflow-y-auto pr-1">
+                <div class="space-y-2">
+                  <div class="flex items-center gap-2 mb-1"><span
+                      class="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse"></span><span
+                      class="text-[11px] font-semibold text-emerald-600 uppercase tracking-wide">Live</span></div>
+                  <div
+                    class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-200 transition-all">
+                    <div class="flex items-center gap-2 min-w-0 flex-1"><span
+                        class="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse flex-shrink-0"></span>
+                      <p class="text-sm font-medium text-slate-800 truncate">US OIL</p>
+                    </div><span
+                      class="text-sm font-bold flex-shrink-0 ml-3 tabular-nums text-emerald-600">+$46,074</span>
+                  </div>
+                  <div
+                    class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-200 transition-all">
+                    <div class="flex items-center gap-2 min-w-0 flex-1"><span
+                        class="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse flex-shrink-0"></span>
+                      <p class="text-sm font-medium text-slate-800 truncate">S&amp;P 500</p>
+                    </div><span
+                      class="text-sm font-bold flex-shrink-0 ml-3 tabular-nums text-emerald-600">+$62,057</span>
+                  </div>
+                  <div
+                    class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-200 transition-all">
+                    <div class="flex items-center gap-2 min-w-0 flex-1"><span
+                        class="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse flex-shrink-0"></span>
+                      <p class="text-sm font-medium text-slate-800 truncate">Gold (XAUUSD)</p>
+                    </div><span
+                      class="text-sm font-bold flex-shrink-0 ml-3 tabular-nums text-emerald-600">+$72,825</span>
+                  </div>
+                  <div
+                    class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-200 transition-all">
+                    <div class="flex items-center gap-2 min-w-0 flex-1"><span
+                        class="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse flex-shrink-0"></span>
+                      <p class="text-sm font-medium text-slate-800 truncate">Silver (XAGUSD)</p>
+                    </div><span
+                      class="text-sm font-bold flex-shrink-0 ml-3 tabular-nums text-emerald-600">+$53,613</span>
+                  </div>
+                  <div
+                    class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-200 transition-all">
+                    <div class="flex items-center gap-2 min-w-0 flex-1"><span
+                        class="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse flex-shrink-0"></span>
+                      <p class="text-sm font-medium text-slate-800 truncate">NVIDIA largest company end of August?</p>
+                    </div><span
+                      class="text-sm font-bold flex-shrink-0 ml-3 tabular-nums text-emerald-600">+$62,956</span>
+                  </div>
+                  <div
+                    class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-200 transition-all">
+                    <div class="flex items-center gap-2 min-w-0 flex-1"><span
+                        class="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse flex-shrink-0"></span>
+                      <p class="text-sm font-medium text-slate-800 truncate">Anthropic IPO?</p>
+                    </div><span
+                      class="text-sm font-bold flex-shrink-0 ml-3 tabular-nums text-emerald-600">+$30,813</span>
+                  </div>
+                  <div
+                    class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-200 transition-all">
+                    <div class="flex items-center gap-2 min-w-0 flex-1"><span
+                        class="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse flex-shrink-0"></span>
+                      <p class="text-sm font-medium text-slate-800 truncate">OpenAI IPO?</p>
+                    </div><span
+                      class="text-sm font-bold flex-shrink-0 ml-3 tabular-nums text-emerald-600">+$19,755</span>
+                  </div>
+                  <div
+                    class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-200 transition-all">
+                    <div class="flex items-center gap-2 min-w-0 flex-1"><span
+                        class="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse flex-shrink-0"></span>
+                      <p class="text-sm font-medium text-slate-800 truncate">Will GameStop acquire eBay?</p>
+                    </div><span
+                      class="text-sm font-bold flex-shrink-0 ml-3 tabular-nums text-emerald-600">+$64,575</span>
+                  </div>
+                  <div
+                    class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-200 transition-all">
+                    <div class="flex items-center gap-2 min-w-0 flex-1"><span
+                        class="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse flex-shrink-0"></span>
+                      <p class="text-sm font-medium text-slate-800 truncate">Largest IPO by market cap in 2026?</p>
+                    </div><span
+                      class="text-sm font-bold flex-shrink-0 ml-3 tabular-nums text-emerald-600">+$126,946</span>
+                  </div>
+                  <div
+                    class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-200 transition-all">
+                    <div class="flex items-center gap-2 min-w-0 flex-1"><span
+                        class="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse flex-shrink-0"></span>
+                      <p class="text-sm font-medium text-slate-800 truncate">Fed rate hike?</p>
+                    </div><span
+                      class="text-sm font-bold flex-shrink-0 ml-3 tabular-nums text-emerald-600">+$162,232</span>
+                  </div>
+                  <div
+                    class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-200 transition-all">
+                    <div class="flex items-center gap-2 min-w-0 flex-1"><span
+                        class="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse flex-shrink-0"></span>
+                      <p class="text-sm font-medium text-slate-800 truncate">How many Fed rate cuts in 2026?</p>
+                    </div><span
+                      class="text-sm font-bold flex-shrink-0 ml-3 tabular-nums text-emerald-600">+$22,465</span>
+                  </div>
+                  <div
+                    class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-200 transition-all">
+                    <div class="flex items-center gap-2 min-w-0 flex-1"><span
+                        class="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse flex-shrink-0"></span>
+                      <p class="text-sm font-medium text-slate-800 truncate">Crude Oil all time high?</p>
+                    </div><span
+                      class="text-sm font-bold flex-shrink-0 ml-3 tabular-nums text-emerald-600">+$65,410</span>
+                  </div>
+                  <div
+                    class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-200 transition-all">
+                    <div class="flex items-center gap-2 min-w-0 flex-1"><span
+                        class="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse flex-shrink-0"></span>
+                      <p class="text-sm font-medium text-slate-800 truncate">GPU rental prices (B200)?</p>
+                    </div><span
+                      class="text-sm font-bold flex-shrink-0 ml-3 tabular-nums text-emerald-600">+$33,176</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-blue-500/10 flex items-center justify-center"><svg
+                      xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                      class="lucide lucide-globe w-5 h-5 text-blue-600">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+                      <path d="M2 12h20"></path>
+                    </svg></div>
+                  <div>
+                    <h2 class="text-lg font-bold">Global Earnings</h2>
+                    <p class="text-sm text-slate-500">Bot trading on prediction markets</p>
+                  </div>
+                </div><span
+                  class="flex items-center gap-1.5 text-xs text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full"><span
+                    class="w-1.5 h-1.5 bg-emerald-600 rounded-full animate-pulse"></span> Live</span>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="card p-3.5">
+                  <p class="text-xs text-slate-500">Net Profit</p>
+                  <p class="text-lg font-bold text-emerald-600 tabular-nums transition-all">+$43,213,750</p>
+                </div>
+                <div class="card p-3.5">
+                  <p class="text-xs text-slate-500">Win Rate</p>
+                  <p class="text-lg font-bold text-blue-600 tabular-nums">89.9%</p>
+                </div>
+                <div class="card p-3.5">
+                  <p class="text-xs text-slate-500">Total Trades</p>
+                  <p class="text-lg font-bold tabular-nums">65,187</p>
+                </div>
+                <div class="card p-3.5">
+                  <p class="text-xs text-slate-500">Live Bets</p>
+                  <p class="text-lg font-bold text-blue-600 tabular-nums">8</p>
+                </div>
+              </div>
+              <div class="card p-4">
+                <div class="flex items-center justify-between mb-3">
+                  <h3 class="text-sm font-semibold text-blue-600 flex items-center gap-2"><svg
+                      xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                      class="lucide lucide-timer w-4 h-4">
+                      <line x1="10" x2="14" y1="2" y2="2"></line>
+                      <line x1="12" x2="15" y1="14" y2="11"></line>
+                      <circle cx="12" cy="14" r="8"></circle>
+                    </svg> Live Trades (5)</h3>
+                  <div class="flex items-center gap-3 text-xs text-slate-500"><span>Total Trades: <span
+                        class="font-bold text-slate-700 tabular-nums">65,172</span></span></div>
+                </div>
+                <div class="space-y-2 overflow-hidden">
+                  <div
+                    class="flex items-center justify-between p-3 rounded-xl bg-blue-50 border border-blue-200 transition-all duration-500"
+                    style="animation: 0.4s ease-out slideDown; opacity: 1;">
+                    <div class="flex items-center gap-2.5 min-w-0"><span
+                        class="inline-flex items-center gap-1.5 text-xs font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-600"><img
+                          src="polymarket-logo.png" alt="Polymarket"
+                          class="w-4 h-4 rounded-full object-cover">Polymarket</span>
+                      <p class="text-sm truncate">ADA — Cardano</p>
+                    </div>
+                    <div class="text-right flex-shrink-0 ml-3">
+                      <p class="text-sm font-bold text-blue-600">$4,254.00</p>
+                      <p class="text-xs text-slate-500">2.22x odds</p>
+                    </div>
+                  </div>
+                  <div
+                    class="flex items-center justify-between p-3 rounded-xl bg-blue-50 border border-blue-200 transition-all duration-500"
+                    style="opacity: 1;">
+                    <div class="flex items-center gap-2.5 min-w-0"><span
+                        class="inline-flex items-center gap-1.5 text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-600"><img
+                          src="kalshi-logo.png" alt="Kalshi" class="w-4 h-4 rounded-full object-cover">Kalshi</span>
+                      <p class="text-sm truncate">XRP — XRP</p>
+                    </div>
+                    <div class="text-right flex-shrink-0 ml-3">
+                      <p class="text-sm font-bold text-blue-600">$7,954.00</p>
+                      <p class="text-xs text-slate-500">1.62x odds</p>
+                    </div>
+                  </div>
+                  <div
+                    class="flex items-center justify-between p-3 rounded-xl bg-blue-50 border border-blue-200 transition-all duration-500"
+                    style="opacity: 1;">
+                    <div class="flex items-center gap-2.5 min-w-0"><span
+                        class="inline-flex items-center gap-1.5 text-xs font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-600"><img
+                          src="polymarket-logo.png" alt="Polymarket"
+                          class="w-4 h-4 rounded-full object-cover">Polymarket</span>
+                      <p class="text-sm truncate">BNB — BNB</p>
+                    </div>
+                    <div class="text-right flex-shrink-0 ml-3">
+                      <p class="text-sm font-bold text-blue-600">$13,297.00</p>
+                      <p class="text-xs text-slate-500">2.23x odds</p>
+                    </div>
+                  </div>
+                  <div
+                    class="flex items-center justify-between p-3 rounded-xl bg-blue-50 border border-blue-200 transition-all duration-500"
+                    style="opacity: 1;">
+                    <div class="flex items-center gap-2.5 min-w-0"><span
+                        class="inline-flex items-center gap-1.5 text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-600"><img
+                          src="kalshi-logo.png" alt="Kalshi" class="w-4 h-4 rounded-full object-cover">Kalshi</span>
+                      <p class="text-sm truncate">SOL — Solana</p>
+                    </div>
+                    <div class="text-right flex-shrink-0 ml-3">
+                      <p class="text-sm font-bold text-blue-600">$9,601.00</p>
+                      <p class="text-xs text-slate-500">1.72x odds</p>
+                    </div>
+                  </div>
+                  <div
+                    class="flex items-center justify-between p-3 rounded-xl bg-blue-50 border border-blue-200 transition-all duration-500"
+                    style="opacity: 0.5;">
+                    <div class="flex items-center gap-2.5 min-w-0"><span
+                        class="inline-flex items-center gap-1.5 text-xs font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-600"><img
+                          src="polymarket-logo.png" alt="Polymarket"
+                          class="w-4 h-4 rounded-full object-cover">Polymarket</span>
+                      <p class="text-sm truncate">ETH — Ethereum</p>
+                    </div>
+                    <div class="text-right flex-shrink-0 ml-3">
+                      <p class="text-sm font-bold text-blue-600">$2,500.00</p>
+                      <p class="text-xs text-slate-500">2.25x odds</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="card p-4">
+                <div class="flex items-center justify-between mb-3">
+                  <h3 class="text-sm font-semibold flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg"
+                      width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round"
+                      class="lucide lucide-trending-up w-4 h-4 text-slate-500">
+                      <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+                      <polyline points="16 7 22 7 22 13"></polyline>
+                    </svg> Recent Bot Trades</h3><button
+                    class="text-xs text-blue-600 hover:text-blue-700 flex items-center gap-1">View all <svg
+                      xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                      class="lucide lucide-chevron-right w-3.5 h-3.5">
+                      <path d="m9 18 6-6-6-6"></path>
+                    </svg></button>
+                </div>
+                <div class="space-y-1.5 overflow-hidden">
+                  <div
+                    class="flex items-center justify-between py-2.5 px-3 rounded-lg hover:bg-slate-50 transition-all duration-500"
+                    style="animation: 0.35s ease-out slideDown; opacity: 1;">
+                    <div class="flex items-center gap-2.5 min-w-0"><svg xmlns="http://www.w3.org/2000/svg" width="24"
+                        height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round"
+                        class="lucide lucide-check-circle w-4 h-4 text-emerald-600 flex-shrink-0">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <path d="m9 11 3 3L22 4"></path>
+                      </svg>
+                      <p class="text-sm text-slate-700 truncate">Iran leader end of 2026?</p>
+                    </div><span class="text-sm font-bold flex-shrink-0 ml-3 text-emerald-600">+$3,583.00</span>
+                  </div>
+                  <div
+                    class="flex items-center justify-between py-2.5 px-3 rounded-lg hover:bg-slate-50 transition-all duration-500"
+                    style="opacity: 1;">
+                    <div class="flex items-center gap-2.5 min-w-0"><svg xmlns="http://www.w3.org/2000/svg" width="24"
+                        height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round"
+                        class="lucide lucide-check-circle w-4 h-4 text-emerald-600 flex-shrink-0">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <path d="m9 11 3 3L22 4"></path>
+                      </svg>
+                      <p class="text-sm text-slate-700 truncate">Fed Decision in July — No change?</p>
+                    </div><span class="text-sm font-bold flex-shrink-0 ml-3 text-emerald-600">+$6,237.00</span>
+                  </div>
+                  <div
+                    class="flex items-center justify-between py-2.5 px-3 rounded-lg hover:bg-slate-50 transition-all duration-500"
+                    style="opacity: 1;">
+                    <div class="flex items-center gap-2.5 min-w-0"><svg xmlns="http://www.w3.org/2000/svg" width="24"
+                        height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round"
+                        class="lucide lucide-check-circle w-4 h-4 text-emerald-600 flex-shrink-0">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <path d="m9 11 3 3L22 4"></path>
+                      </svg>
+                      <p class="text-sm text-slate-700 truncate">Next Prime Minister of Ethiopia?</p>
+                    </div><span class="text-sm font-bold flex-shrink-0 ml-3 text-emerald-600">+$1,566.00</span>
+                  </div>
+                  <div
+                    class="flex items-center justify-between py-2.5 px-3 rounded-lg hover:bg-slate-50 transition-all duration-500"
+                    style="opacity: 1;">
+                    <div class="flex items-center gap-2.5 min-w-0"><svg xmlns="http://www.w3.org/2000/svg" width="24"
+                        height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round"
+                        class="lucide lucide-check-circle w-4 h-4 text-emerald-600 flex-shrink-0">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <path d="m9 11 3 3L22 4"></path>
+                      </svg>
+                      <p class="text-sm text-slate-700 truncate">Republican Presidential Nominee 2028?</p>
+                    </div><span class="text-sm font-bold flex-shrink-0 ml-3 text-emerald-600">+$5,963.00</span>
+                  </div>
+                  <div
+                    class="flex items-center justify-between py-2.5 px-3 rounded-lg hover:bg-slate-50 transition-all duration-500"
+                    style="opacity: 1;">
+                    <div class="flex items-center gap-2.5 min-w-0"><svg xmlns="http://www.w3.org/2000/svg" width="24"
+                        height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round"
+                        class="lucide lucide-check-circle w-4 h-4 text-emerald-600 flex-shrink-0">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <path d="m9 11 3 3L22 4"></path>
+                      </svg>
+                      <p class="text-sm text-slate-700 truncate">Democratic Presidential Nominee 2028?</p>
+                    </div><span class="text-sm font-bold flex-shrink-0 ml-3 text-emerald-600">+$8,733.00</span>
+                  </div>
+                  <div
+                    class="flex items-center justify-between py-2.5 px-3 rounded-lg hover:bg-slate-50 transition-all duration-500"
+                    style="opacity: 0.4;">
+                    <div class="flex items-center gap-2.5 min-w-0"><svg xmlns="http://www.w3.org/2000/svg" width="24"
+                        height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round"
+                        class="lucide lucide-check-circle w-4 h-4 text-emerald-600 flex-shrink-0">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <path d="m9 11 3 3L22 4"></path>
+                      </svg>
+                      <p class="text-sm text-slate-700 truncate">Presidential Election Winner 2028?</p>
+                    </div><span class="text-sm font-bold flex-shrink-0 ml-3 text-emerald-600">+$3,320.00</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+        <footer class="border-t border-slate-100 bg-white/80 backdrop-blur-sm px-6 py-4">
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400"><span>© 2026
+              Vyrobot. All rights reserved.</span>
+            <div class="flex items-center gap-4"><button class="hover:text-slate-600 transition-colors">Terms of
+                Service</button><button class="hover:text-slate-600 transition-colors">Privacy Policy</button></div>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+
+  <tik-dhoahazqdalc
+    data-scrapbook-shadowdom="&lt;link rel=&quot;stylesheet&quot; href=&quot;UTVtkHYRz0MzcwhoPUPe3TXnwXrG3X8RHiuI43_aSe9uewnYFhXz0RmPduW9DaEm5x7GX0lvF0eq0oMYkPbDPN8gsEenv3RfzoZflmTDN8mOaVuQ8m683kCM.css&quot;&gt;"
+    data-scrapbook-shadowdom-mode="closed"></tik-dhoahazqdalc>
+  <script
+    data-scrapbook-elem="basic-loader">(function () { var k1 = "data-scrapbook-shadowdom", k2 = "data-scrapbook-canvas", k3 = "data-scrapbook-input-indeterminate", k4 = "data-scrapbook-input-checked", k5 = "data-scrapbook-option-selected", k6 = "data-scrapbook-input-value", k7 = "data-scrapbook-textarea-value", k8 = "data-scrapbook-adoptedstylesheets", k9 = /^data-scrapbook-adoptedstylesheet-(\d+)$/, k10 = "data-scrapbook-shadowdom-mode", k11 = "data-scrapbook-shadowdom-clonable", k12 = "data-scrapbook-shadowdom-delegates-focus", k13 = "data-scrapbook-shadowdom-serializable", k14 = "data-scrapbook-shadowdom-slot-assignment", k15 = "data-scrapbook-slot-assigned", k16 = "data-scrapbook-slot-index", k17 = /^scrapbook-slot-index=(\d+)$/, k18 = '/scrapbook-slot-index', d = document, r = d.documentElement, $s = !!r.attachShadow, $as = !!d.adoptedStyleSheets, $c = !!window.HTMLCanvasElement, $sa = !!d.createElement('slot').assign, sle = [], sls = [], slt = function (r) { if ($sa) { var E = r.childNodes, i, e, s, m; for (i = 0; i < E.length; i++) { e = E[i]; if (e.nodeType === 8) { s = e.nodeValue; if (m = s.match(k17)) { s = e.nextSibling; if (s.nodeType === 3) { sls[m[1]] = s; } r.removeChild(e); i--; } else if (s === k18) { r.removeChild(e); i--; } } } } }, sl = function () { var i = sle.length, j, d, e; while (i--) { d = sle[i]; e = d.elem; d = d.value.split(','); j = d.length; while (j--) { d[j] = sls[parseInt(d[j], 10)]; } try { try { e.assign.apply(e, d); } catch (ex) { if (ex.message.includes('must have a callable @@iterator')) { e.assign(d); } else { throw ex; } } } catch (ex) { console.error(ex); } } }, asl = (function (r) { var l = [], E, i, e, m, c, j; if ($as) { E = r.attributes; i = E.length; while (i--) { e = E[i]; if (!(m = e.nodeName.match(k9))) { continue; } c = l[m[1]] = new CSSStyleSheet(); r.removeAttribute(m[0]); m = e.nodeValue.split('\n\n'); j = m.length; while (j--) { try { m[j] && c.insertRule(m[j]); } catch (ex) { console.error(ex); } } } } return l; })(r), as = function (d, e) { var l; if ($as && (l = e.getAttribute(k8)) !== null) { l = l.split(',').map(i => asl[i]); d.adoptedStyleSheets = d.adoptedStyleSheets.concat(l); e.removeAttribute(k8); } }, fn = function (r) { var E = r.querySelectorAll ? r.querySelectorAll("*") : r.getElementsByTagName("*"), i = E.length, e, d, s, m; while (i--) { e = E[i]; s = e.shadowRoot; if ($s && (d = e.getAttribute(k1))) { if (!s) { try { s = e.attachShadow({ mode: (m = e.getAttribute(k10)) !== null ? m : 'open', clonable: e.hasAttribute(k11), delegatesFocus: e.hasAttribute(k12), serializable: e.hasAttribute(k13), slotAssignment: (m = e.getAttribute(k14)) !== null ? m : void 0, }); s.innerHTML = d; } catch (ex) { console.error(ex); } } e.removeAttribute(k1); e.removeAttribute(k10); e.removeAttribute(k11); e.removeAttribute(k12); e.removeAttribute(k13); e.removeAttribute(k14); } if ($c && (d = e.getAttribute(k2)) !== null) { (function () { var c = e, g = new Image(); g.onload = function () { c.getContext('2d').drawImage(g, 0, 0); }; g.src = d; })(); e.removeAttribute(k2); } if ((d = e.getAttribute(k3)) !== null) { e.indeterminate = true; e.removeAttribute(k3); } if ((d = e.getAttribute(k4)) !== null) { e.checked = d === 'true'; e.removeAttribute(k4); } if ((d = e.getAttribute(k5)) !== null) { e.selected = d === 'true'; e.removeAttribute(k5); } if ((d = e.getAttribute(k6)) !== null) { e.value = d; e.removeAttribute(k6); } if ((d = e.getAttribute(k7)) !== null) { e.value = d; e.removeAttribute(k7); } if ($sa && (d = e.getAttribute(k15)) !== null) { sle.push({ elem: e, value: d }); e.removeAttribute(k15); } if ($sa && (d = e.getAttribute(k16)) !== null) { sls[d] = e; e.removeAttribute(k16); } if (s) { slt(e); as(s, e); fn(s); } } }; as(d, r); fn(d); sl(); })()</script>
+</body>
+
+</html>
